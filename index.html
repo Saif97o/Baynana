@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf8f3">
+  <title>بيننا | إصدارات مصمّم بطاقات المدن</title>
+  <meta name="description" content="اختر إصدار بيننا وصمّم بطاقة محفظة تجمع مدينتين بخريطة وإهداء شخصي.">
+  <link rel="icon" href="shared/pin.svg">
+  <link rel="stylesheet" href="editions.css">
+  <script defer src="shared/cities.js"></script>
+  <script defer src="shared/atlas.js"></script>
+  <script defer src="v1/art.js"></script>
+  <script defer src="editions.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="shared/pin.svg" width="35" height="40" alt=""><b>بيننا</b></div>
+    <span class="legend">مصمّم بطاقات المدن</span>
+    <span class="spec" dir="ltr">53.98 × 85.60 mm</span>
+  </header>
+  <main>
+    <section>
+      <h1>اختر إصدارك</h1>
+      <p class="intro">كل إصدار يضمّ مزايا الإصدارات اللي قبله.</p>
+      <nav aria-label="إصدارات بيننا">
+        <a href="v4/index.html" class="latest">
+          <span class="tile"><svg viewBox="0 0 24 24"><path d="M10 17V5l10-2v12M10 9l10-2"/><ellipse cx="6.7" cy="18" rx="3.3" ry="2.6"/><ellipse cx="16.7" cy="16" rx="3.3" ry="2.6"/></svg></span>
+          <span class="copy"><strong>باركود الأغنية <small>الأحدث</small></strong><span>أضف رابط أغنية أو صورة رمز على ظهر البطاقة.</span></span>
+          <span class="num" dir="ltr">v4</span>
+        </a>
+        <a href="v3/index.html">
+          <span class="tile"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m3.6 18 5-5 3.5 3.5 5.4-6 3.4 3.5"/></svg></span>
+          <span class="copy"><strong>صور الشخصين</strong><span>ضع صورة كل شخص فوق مدينته على الخريطة.</span></span>
+          <span class="num" dir="ltr">v3</span>
+        </a>
+        <a href="v2/index.html">
+          <span class="tile"><svg viewBox="0 0 24 24"><path d="M4 8V4h16v4M12 4v16M8 20h8"/></svg></span>
+          <span class="copy"><strong>الخطوط والرموز</strong><span>خصّص النصوص والدبابيس واختر من 12 نمطاً.</span></span>
+          <span class="num" dir="ltr">v2</span>
+        </a>
+        <a href="v1/index.html">
+          <span class="tile"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><path d="M12 13.5C10.8 12.3 8.5 11 8.5 9A1.9 1.9 0 0 1 12 8a1.9 1.9 0 0 1 3.5 1c0 2-2.3 3.3-3.5 4.5Z"/></svg></span>
+          <span class="copy"><strong>النسخة الأولى</strong><span>اختر مدينتين وارسم مسار القلب واكتب إهداءك.</span></span>
+          <span class="num" dir="ltr">v1</span>
+        </a>
+      </nav>
+      <p class="hint"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>يحفظ المتصفح تصميم كل إصدار على حدة.</p>
+    </section>
+    <aside aria-label="نموذج بطاقة بين الحلة والعمارة">
+      <svg id="rings" viewBox="0 0 560 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <div class="example">
+        <div class="card-stack">
+          <canvas id="sampleBack" width="720" height="1142" aria-label="إهداء البطاقة"></canvas>
+          <canvas id="sampleFront" width="720" height="1142" aria-label="خريطة الحلة والعمارة"></canvas>
+        </div>
+        <button id="flip" type="button" hidden><svg viewBox="0 0 24 24"><path d="M20 7v6h-6M4 17v-6h6M20 13a8 8 0 0 0-14-6M4 11a8 8 0 0 0 14 6"/></svg><span>شاهد الإهداء</span></button>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>
