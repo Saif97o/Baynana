@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf9f7">
+<title>بيننا v2 — مصمّم بطاقات المدن</title>
+<link rel="icon" href="../shared/pin.svg">
+<link rel="preload" href="../shared/fonts/vazirmatn-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="../shared/type.css">
+<link rel="stylesheet" href="studio.css">
+<script defer src="../shared/bidi.js"></script>
+<script defer src="../shared/catalog.js"></script>
+<script defer src="icons.js"></script>
+<script defer src="../shared/cities.js"></script>
+<script defer src="../shared/atlas.js"></script>
+<script defer src="art.js"></script>
+<script defer src="lettering.js"></script>
+<script defer src="studio.js"></script>
+<script defer src="print.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" style="text-decoration:none" aria-label="العودة إلى جميع الإصدارات" title="جميع الإصدارات" href="../index.html"><img src="../shared/pin.svg" width="38" height="44" alt=""><b>بيننا</b><span></span><h1>مصمّم بطاقات المدن · <bdi dir="ltr">v2</bdi></h1></a>
+  <div class="tools"><button class="quiet" id="extras" aria-label="نقل التصميم" title="نقل التصميم"><i data-icon="smartphone"></i><span>نقل التصميم</span></button><button class="quiet" id="how" aria-label="طريقة الاستخدام"><i data-icon="circle-help"></i><span>طريقة الاستخدام</span></button><span class="vline"></span><button class="primary" id="download"><i data-icon="download"></i>تحميل البطاقة</button></div>
+</header>
+<main>
+ <section class="desk" id="desk" aria-label="معاينة التصميم">
+   <svg class="terrain" aria-hidden="true" id="contours" width="100%" height="100%"></svg>
+   <div id="side" class="side" role="group" aria-label="وجه البطاقة">
+     <button data-face="front" aria-pressed="true"><i data-icon="map"></i>الوجه الأمامي</button>
+     <button data-face="back" aria-pressed="false"><i data-icon="heart"></i>الوجه الخلفي</button>
+   </div>
+   <div class="stage" id="stage">
+     <div class="card" id="card"><canvas id="view" width="1275" height="2022" role="img" aria-label="معاينة البطاقة"></canvas></div>
+   </div>
+   <div class="foot">
+     <div class="zoom" dir="ltr">
+       <button id="minus" title="تصغير الخريطة" aria-label="تصغير الخريطة"><i data-icon="minus"></i></button>
+       <button id="scale" title="إعادة ضبط الخريطة" aria-label="إعادة ضبط الخريطة">100%</button>
+       <button id="plus" title="تكبير الخريطة" aria-label="تكبير الخريطة"><i data-icon="plus"></i></button>
+       <span class="vline"></span>
+       <button id="fit" title="توسيع المعاينة" aria-label="توسيع المعاينة"><i data-icon="maximize"></i></button>
+     </div>
+     <span class="spec" dir="ltr"><i data-icon="ruler"></i>53.98 × 85.60 mm <em></em> 300 DPI</span>
+   </div>
+   <button id="exit" class="float" hidden aria-label="إغلاق المعاينة"><i data-icon="x"></i></button>
+ </section>
+ <aside id="editor">
+  <div class="edithead"><h2 id="heading">تخصيص البطاقة</h2><button class="quiet reset" id="reset"><i data-icon="rotate-ccw"></i>إعادة ضبط</button></div>
+  <div id="front">
+   <div id="subnav" class="subnav" role="group" aria-label="أدوات الوجه الأمامي">
+    <button id="designTab" aria-pressed="true"><i data-icon="layers"></i>الخريطة</button>
+    <button id="typeTab" aria-pressed="false"><i data-icon="type"></i>النصوص والخطوط</button>
+   </div>
+   <div id="design">
+   <section class="group places">
+    <div class="row"><h3><i data-icon="map-pin"></i>المدينتان</h3><span class="distance" id="distance" title="المسافة الجوية التقريبية"></span></div>
+    <div class="pair">
+     <div class="field" id="field0"></div>
+     <button id="swap" aria-label="تبديل المدينتين" title="تبديل المدينتين"><i data-icon="arrow-up-down"></i></button>
+     <div class="field" id="field1"></div>
+    </div>
+   </section>
+   <section class="group">
+    <div class="row"><h3><i data-icon="layers"></i>نمط الخريطة</h3><button id="allStyles" class="small-link" aria-expanded="false">عرض الكل (12)</button></div>
+    <div id="themes" class="themes" role="group" aria-label="نمط الخريطة"></div>
+   </section>
+   <section class="group looks">
+    <div class="row"><h3><i data-icon="route"></i>الدبابيس والمسار</h3></div>
+    <div id="pinShapes" class="pinshapes" role="group" aria-label="شكل الدبوس"></div>
+    <div class="row inline"><span>لون الدبابيس</span><div id="colors" class="colors" role="group" aria-label="لون الدبابيس"></div></div>
+    <div class="route-options" id="routes" aria-label="شكل المسار" role="group"></div>
+    <div class="row inline"><label for="labels">أسماء المدن المحيطة</label><input id="labels" type="checkbox" role="switch"></div>
+    <div class="row inline"><label for="compass">وردة البوصلة</label><input id="compass" type="checkbox" role="switch"></div>
+   </section>
+   </div>
+   <div id="captions" hidden>
+    <section class="group">
+     <div class="row"><h3><i data-icon="map-pin"></i>أسماء المدينتين</h3>
+      <div class="select compact"><select id="lang" aria-label="لغة أسماء المدن"><option value="ar">العربية</option><option value="en">English</option></select><i data-icon="chevron-down"></i></div>
+     </div>
+     <div id="cityTexts"></div>
+     <p class="micro">اترك الاسم فارغاً لاستخدام اسم المدينة على الخريطة.</p>
+    </section>
+    <section class="group">
+     <div class="row"><h3><i data-icon="type"></i><label for="footer">أسفل الخريطة</label></h3><input type="checkbox" role="switch" id="footer"></div>
+     <div id="bottomTexts"></div>
+    </section>
+   </div>
+  </div>
+  <div id="back" hidden>
+   <section class="group">
+    <div class="row"><h3><i data-icon="heart"></i>إهداء البطاقة</h3></div>
+    <div id="backTexts"></div>
+
+   </section>
+   <section class="group">
+    <div class="row"><h3><i data-icon="palette"></i>تفاصيل التصميم</h3></div>
+    <div class="box">
+     <div class="row inline"><label for="showDistance">المسافة بين المدينتين</label><input id="showDistance" type="checkbox" role="switch"></div>
+     <div class="row inline"><label for="showCoords">إحداثيات المدينتين</label><input id="showCoords" type="checkbox" role="switch"></div>
+    </div>
+   </section>
+  </div>
+ </aside>
+</main>
+<dialog id="modal"><div class="dialoghead"><h2 id="dialogtitle"></h2><button id="close" aria-label="إغلاق"><i data-icon="x"></i></button></div><div id="dialogbody"></div></dialog>
+<dialog id="symbols" aria-label="الرموز التعبيرية"></dialog>
+<aside id="toast" hidden aria-live="polite"></aside>
+<noscript>يرجى تفعيل جافاسكربت لتشغيل محرّر البطاقة.</noscript>
+</body></html>
