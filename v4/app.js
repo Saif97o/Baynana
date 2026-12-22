@@ -254,3 +254,11 @@ new ResizeObserver(terrain).observe($('desk'));
 const loaded=Promise.all([loadPairs(state),document.fonts.load('700 36px Script','العراق'),document.fonts.load('700 36px Amiri','العراق'),document.fonts.load('500 20px Vazir','المدن')]);
 loaded.then(update).catch(update);
 requestAnimationFrame(()=>{themes();setTimeout(loadTowns,170)});
+
+// Direct entry points for the project guide.
+function openCardSection(){
+  if (location.hash === '#guide' && !modal.open) $('how').click();
+  if (location.hash === '#dedication') setFace('back');
+}
+window.addEventListener('hashchange',openCardSection);
+openCardSection();
