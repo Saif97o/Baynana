@@ -30,6 +30,9 @@
 - لتجربة نسخة مستقلة، استعمل أرشيف ذلك الإصدار وحده. إذا رفعت أرشيفاً منفصلاً، ارفع محتوياته إلى الجذر نفسه دون دمج ملفات إصدارات مستقلة مختلفة.
 - إذا ظهر الموقع دون خريطة أو خطوط بعد الرفع، تأكد من وجود مجلدات `shared/fonts` و`shared/pict` وملف `shared/atlas.js`، ومن مطابقة أسماء الملفات لحالة الأحرف.
 
+Open (https://github.com/Saif97o/Baynana) 
+All versions (https://saif97o.github.io/Baynana/) 
+
 ## البيانات والتراخيص
 
 بيانات المدن من [GeoNames](https://www.geonames.org/) تحت [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)، بصيغة مختصرة وأسماء منقحة. طبقات الخريطة من [Natural Earth](https://www.naturalearthdata.com/). المسارات توضيحية والمسافة تقديرية بخط جوي.
