@@ -1,5 +1,5 @@
 'use strict';
-const arabicFaces={Vazir:'وزير',Script:'رقعة',Amiri:'أميري',cairo:'القاهرة',tajawal:'تجوّل','el-messiri':'المسيري',marhey:'مرحي',lateef:'لطيف',almarai:'المراعي',lemonada:'ليمونادة',alexandria:'الإسكندرية','reem-kufi':'ريم كوفي',mirza:'ميرزا'};
+const arabicFaces={Vazir:'وزير',Nastaliq:'نستعليق ثقيل',Script:'رقعة',Amiri:'أميري',cairo:'القاهرة',tajawal:'تجوّل','el-messiri':'المسيري',marhey:'مرحي',lateef:'لطيف',almarai:'المراعي',lemonada:'ليمونادة',alexandria:'الإسكندرية','reem-kufi':'ريم كوفي',mirza:'ميرزا'};
 const englishFaces={Vazir:'Vazirmatn','playfair-display':'Playfair Display',montserrat:'Montserrat','dancing-script':'Dancing Script',parisienne:'Parisienne','great-vibes':'Great Vibes','cormorant-garamond':'Cormorant Garamond',lora:'Lora',pacifico:'Pacifico',quicksand:'Quicksand','bebas-neue':'Bebas Neue'};
 const textParts={label0:'اسم المدينة الأولى',label1:'اسم المدينة الثانية',title:'العنوان أسفل الخريطة',subtitle:'السطر الثاني',names:'الأسماء',note:'عبارة الإهداء',dateText:'تاريخ المناسبة'};
 const freshFonts=()=>Object.fromEntries(Object.keys(textParts).map(id=>[id,['title','names'].includes(id)?['Script','playfair-display']:['Vazir','Vazir']]));
@@ -107,6 +107,23 @@ function lettering(c,str,x,y,size,col,opts={}){
  const {runs,w}=layoutText(c,str,size,opts);let scale=Math.min(1,(opts.max||W-30)/Math.max(.001,w));
  c.save();c.translate(x,y);c.scale(scale,scale);c.textAlign='left';c.textBaseline='middle';
  c.font=(opts.weight||700)+' '+size+'px '+(opts.face||font);c.lineWidth=opts.border||3.5;c.lineJoin='round';
+ // Nastaliq has a tall, sloping baseline. Center the ink, including dots.
+ let offset=0;
+ if(opts.face?.includes('"Nastaliq"')&&/[\u0600-\u06ff]/.test(str)){
+  let above=0,below=0;
+  for(const part of runs){
+   if(!part.text?.trim())continue;
+   c.direction=part.dir;
+   const m=c.measureText(part.text);
+   above=Math.max(above,m.actualBoundingBoxAscent||0);
+   below=Math.max(below,m.actualBoundingBoxDescent||0)
+  }
+  offset=(above-below)/2;
+  const limit=size*(opts.halo?1.33:1.48);
+  if(above+below>limit){
+   const fit=limit/(above+below);c.scale(fit,fit)
+  }
+ }
  let start=-w/2;
  for(const part of runs){
   if(part.sym!==undefined){
@@ -120,8 +137,8 @@ function lettering(c,str,x,y,size,col,opts={}){
    }
   }else{
    c.direction=part.dir;
-   if(opts.halo){c.strokeStyle=opts.halo;c.strokeText(part.text,start,0)}
-   c.fillStyle=col;c.fillText(part.text,start,0)
+   if(opts.halo){c.strokeStyle=opts.halo;c.strokeText(part.text,start,offset)}
+   c.fillStyle=col;c.fillText(part.text,start,offset)
   }
   start+=part.w
  }
@@ -131,7 +148,7 @@ function noteLayout(c,s,center=331,available=140){
  const face=textFont(s,'note');
  let lines=[],size=18,spacing=31;
  for(size=18;size>=9;size--){
-  lines=[];spacing=size*1.63;
+  lines=[];spacing=size*(face.includes('"Nastaliq"')?1.95:1.63);
   const width=t=>layoutText(c,t,size,{face}).w;
   for(let block of s.note.trim().split('\n')){
    let line='';
@@ -149,7 +166,7 @@ function noteLayout(c,s,center=331,available=140){
   if(lines.length*spacing<=available+2)break
  }
  spacing=Math.min(spacing,available/Math.max(1,lines.length));
- size=Math.min(Math.max(9,size),spacing*.76);
+ size=Math.min(Math.max(9,size),spacing*(face.includes('"Nastaliq"') ? .59 : .76));
  lines.forEach((t,i)=>lettering(c,t,W/2,center+(i-(lines.length-1)/2)*spacing,size,palettes[s.theme].ink,{face,max:278}))
 }
 const pinNames=['دبوس القلب','قلب نابض','قلبان','رسالة حب','خاتمان','بالون الحب'];
