@@ -1,20 +1,28 @@
-<p align="center">
-  <a href="https://saif97o.github.io/Baynana/v4/"><img src="./baynana-cover.png" width="100%" alt="بيننا | صمّم بطاقة تجمع مدينتين مثل الحلّة والعمارة، وأضف إهداء على ظهرها"></a>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="press/night.svg">
+  <img src="press/day.svg" width="100%" alt="Baynana · بيننا • مدينتان على بطاقة واحدة">
+</picture>
+
+<p dir="rtl"><strong>اجمع مدينتين على الخريطة وأضف صورتين وإهداءً على ظهر البطاقة.</strong></p>
+
+Choose two cities, add photos and a dedication, then save your card as PDF or PNG.
 
 <p align="center">
-<a href="https://saif97o.github.io/Baynana/v4/"><img src="./design.png" width="94%" alt="صمّم بطاقتك"></a>
+  <a href="https://saif97o.github.io/Baynana/v4/"><img src="press/action.svg" width="360" alt="صمّم بطاقتك · Design a card"></a>
 </p>
 
-<p align="center">
-<a href="https://saif97o.github.io/Baynana/v4/#dedication"><img src="./dedication.png" width="46%" alt="اكتب إهداءك"></a>
-<a href="https://saif97o.github.io/Baynana/v4/#guide"><img src="./guide.png" width="46%" alt="دليل الاستخدام"></a>
-</p>
+<p align="center"><code>JavaScript · SVG · PDF</code></p>
+
+![Baynana · معاينة الواجهة](https://raw.githubusercontent.com/Saif97o/Saif-Studio-Hub/main/public/images/Baynana.webp)
+
+## Print a card
+
+Pick two cities, add photos or pins and turn the card over to write a dedication. Scan any QR code before printing the PDF at actual size.
 
 <div dir="rtl">
 
 <details open>
-<summary><h2>📍 من الحلّة إلى العمارة ♡</h2></summary>
+<summary><h2>من الحلّة إلى العمارة ♡</h2></summary>
 
 بين المدينتين في الصورة **٢٦٦ كم** بخطّ مستقيم. على وجه البطاقة يجمعهما مسار على شكل قلب، وعلى ظهرها مساحة لكلماتك وأغنية تختارها.
 
@@ -25,7 +33,7 @@
 </details>
 
 <details open>
-<summary><h2>🖨️ قبل ما تطبع</h2></summary>
+<summary><h2>قبل ما تطبع</h2></summary>
 
 1. راجع موضع الدبوسين وأسماء المدن على الوجه الأمامي.
 2. افتح [الوجه الخلفي](https://saif97o.github.io/Baynana/v4/#dedication) واقرأ الإهداء. إذا أضفت رمز أغنية، امسحه بكاميرا هاتفك للتأكّد من الرابط.
@@ -34,14 +42,14 @@
 </details>
 
 <details>
-<summary><h2>🔒 أين تنحفظ صوري وتصاميمي؟</h2></summary>
+<summary><h2>أين تنحفظ صوري وتصاميمي؟</h2></summary>
 
 تُعالج الصور ونصوص الإهداء محلياً في المتصفح. يحتفظ المتصفح بتصميمك على جهازك. استخدم «نقل التصميم» عند توفره قبل مسح بيانات المتصفح أو تغيير الجهاز. احتفظ بالملف خارج المستودع العام لأنه قد يتضمّن صوراً وروابط وإحداثيات خاصة.
 
 </details>
 
 <details>
-<summary><h2>🛠️ أدوات المطوّرين</h2></summary>
+<summary><h2>أدوات المطوّرين</h2></summary>
 
 <details>
 <summary><b>تشغيل المشروع على جهازك</b></summary>
@@ -88,4 +96,4 @@ python -m http.server 8000 --bind 127.0.0.1
 
 ---
 
-<p align="center"><a href="https://saif97o.github.io/Baynana/"><img src="./shared/pin.svg" width="30" alt="بيننا"><br><b>اختَر مدينتيك وابدأ التصميم</b></a></p>
+<p align="center"><sub>Designed &amp; Developed by Saif S. Seead &nbsp; · &nbsp; GitHub: @saifiv</sub></p>
